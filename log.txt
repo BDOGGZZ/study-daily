@@ -1,0 +1,11 @@
+PASS welcome
+PASS today
+PASS review
+PASS grades
+PASS back-works
+PASS timer
+NOTE notification seen after about 7 seconds
+PASS timer-rings-in-background
+PASS minutes-saved
+PASS plan
+PASS classes

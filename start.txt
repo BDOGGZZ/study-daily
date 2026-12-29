@@ -1,0 +1,7 @@
+Starting: Intent { cmp=io.github.bdoggzz.study/.Main }
+Status: ok
+LaunchState: COLD
+Activity: io.github.bdoggzz.study/.Main
+TotalTime: 2106
+WaitTime: 2158
+Complete
