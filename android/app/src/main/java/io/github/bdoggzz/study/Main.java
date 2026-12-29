@@ -38,6 +38,9 @@ public class Main extends Activity {
     @JavascriptInterface public void color(String top, String low) { runOnUiThread(() -> { try { bars(css(top), css(low)); } catch (Exception ignored) { } }); }
     @JavascriptInterface public void awake(boolean on) { runOnUiThread(() -> { if (on) getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON); else getWindow().clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON); }); }
     @JavascriptInterface public void say(String t) { runOnUiThread(() -> { if (ready) { tts.speak(t, TextToSpeech.QUEUE_FLUSH, null, "a"); return; } next = t; if (tts == null) tts = new TextToSpeech(Main.this, r -> { if (r != TextToSpeech.SUCCESS) return; tts.setLanguage(Locale.US); ready = true; if (next != null) { tts.speak(next, TextToSpeech.QUEUE_FLUSH, null, "a"); next = null; } }); }); }
+    /* reads a word in the language it is written in */
+    @JavascriptInterface public void sayIn(String t, String lang) { runOnUiThread(() -> { if (ready) { speakIn(t, lang); return; } if (tts == null) tts = new TextToSpeech(Main.this, r -> { if (r != TextToSpeech.SUCCESS) return; ready = true; speakIn(t, lang); }); }); }
+    void speakIn(String t, String lang) { if (tts.setLanguage(Locale.forLanguageTag(lang)) < 0) tts.setLanguage(Locale.US); tts.speak(t, TextToSpeech.QUEUE_FLUSH, null, "a"); }
     @JavascriptInterface public void hush() { runOnUiThread(() -> { next = null; if (ready) tts.stop(); }); }
     @JavascriptInterface public void share(String t) { runOnUiThread(() -> { try { startActivity(Intent.createChooser(new Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, t), "Save it somewhere safe")); } catch (Exception ignored) { } }); }
     @JavascriptInterface public void timer(double at, String title, String text) { Remind.timer(Main.this, (long) at, title, text); if (at > 0) runOnUiThread(() -> allow(false)); }
