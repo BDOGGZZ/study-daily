@@ -1,5 +1,5 @@
 /* Works offline: everything is saved on first visit. Online, the newest version always wins. */
-const C = "study-v3";
+const C = "study-v4";
 const ALL = ["./", "style.css", "manifest.webmanifest", "privacy.html", "js/library.js", "js/library2.js", "js/store.js", "js/extra.js", "js/app.js", "fonts/body.woff2", "fonts/hand.woff2", "icons/icon-192.png", "icons/icon-512.png"];
 self.addEventListener("install", e => e.waitUntil(caches.open(C).then(c => c.addAll(ALL.map(u => new Request(u, { cache: "reload" })))).then(() => self.skipWaiting())));
 /* only this app's old copies are removed: other apps on the same address keep theirs */

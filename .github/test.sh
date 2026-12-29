@@ -8,6 +8,7 @@ tap() { has "$1"; b=$(tr '>' '\n' < $O/last.xml | grep -m1 "$1" | grep -oE 'boun
 shot() { adb exec-out screencap -p > $O/$1.png; }
 # the emulator's own launcher sometimes stops responding and its pop up covers the app; our own hangs are still caught below
 adb shell settings put global hide_error_dialogs 1
+sleep 15; for i in 1 2 3; do has "responding" || break; say "NOTE closed a launcher pop up"; tap 'text="Close app"'; sleep 4; done
 adb install -r /tmp/study-daily.apk; adb shell pm grant $P android.permission.POST_NOTIFICATIONS; adb root >/dev/null 2>&1; sleep 4; adb wait-for-device
 adb shell am start -W -n $P/.Main | tee $O/start.txt; sleep 7; shot 1-welcome; want welcome "Pick a deck"; tap "Pick a deck"; sleep 2; shot 2-library; tap 'text="Add"'; sleep 2; tap 'text="Close"'; sleep 2; shot 3-today; want today "cards ready"
 tap "Review now"; sleep 2; want review "Show answer"; tap 'text="Show answer"'; sleep 2; shot 4-answer; want grades "Again"; adb shell input keyevent BACK; sleep 2; want back-works "Coming up"
