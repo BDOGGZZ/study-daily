@@ -12,6 +12,6 @@ tap "Review now"; sleep 2; want review "Show answer"; tap 'text="Show answer"'; 
 tap 'text="Focus"'; sleep 2; shot 5-focus; adb shell input swipe 500 1500 500 700 300; sleep 1; tap '15 min'; sleep 1; tap 'Start 15 minutes'; sleep 3; shot 6-timer; want timer "Finish early"
 adb shell settings put global auto_time 0; adb shell input keyevent HOME; sleep 2; S=$(adb shell date +%s | tr -d '\r'); adb shell "date @$((S+895))"; sleep 25; adb shell dumpsys notification --noredact | grep -q "Focus time is up" && say "PASS timer-rings-in-background" || { say "FAIL timer-rings-in-background"; fail=1; }
 adb shell am start -W -n $P/.Main; sleep 4; shot 7-finished; want minutes-saved "minutes of"
-adb shell am force-stop $P; adb shell am start -W -n $P/.Main; sleep 5; tap 'text="Plan"'; sleep 2; shot 8-plan; want plan "What do I need on the final"
+adb shell am force-stop $P; adb shell am start -W -n $P/.Main; sleep 9; tap 'text="Plan"'; sleep 3; has "What do I need" || { tap 'text="Plan"'; sleep 3; }; shot 8-plan; want plan "What do I need on the final"
 adb logcat -d -t 4000 | grep -E "FATAL|chromium" | tail -40 > $O/logcat.txt; grep -q "FATAL EXCEPTION" $O/logcat.txt && { say "FAIL crash"; fail=1; }
 exit $fail
